@@ -1,6 +1,8 @@
-# Upload ke GitHub
-1. Di aplikasi yang sedang online, unduh backup lebih dulu.
-2. Ekstrak ZIP, buka repo BREAKDOWN_TAGIHAN, pilih Add file > Upload files.
-3. Seret semua isi (termasuk folder icons), lalu Commit.
-4. Buka situs, muat ulang dua kali. Masuk, lalu Atur > Impor data aplikasi lama.
-Login awal: prg@gmail.com / 12345admin (lokal, bukan keamanan produksi).
+# Update GitHub Pages
+1. Unduh backup dari Pengaturan.
+2. Ekstrak ZIP, unggah SEMUA isi ke repo (Add file > Upload files), Commit.
+3. Tunggu sebentar, buka situs, muat ulang dua kali. Data tetap di browser.
+# Pemakaian
+Laporan: pilih jenis dan periode, tekan Tampilkan laporan, lalu PDF, Excel, atau JPG.
+Identitas usaha: Pengaturan > Identitas laporan.
+Instal: tombol Instal Aplikasi. iPhone: Safari > Share > Add to Home Screen.
