@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'">
+  <title>BREAKDOWN TAGIHAN</title>
+  <meta name="description" content="Kelola Cicilan, Pantau Tagihan, Kendalikan Keuangan.">
+  <meta name="theme-color" content="#12213D">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./responsive.css">
+</head>
+<body>
+  <aside id="side">
+    <button type="button" class="brand" data-act="logo"><img src="./assets/logo.png" alt="" width="36" height="36"><span>BREAKDOWN<br><em>TAGIHAN</em></span></button>
+    <nav id="side-links" aria-label="Menu utama"></nav>
+  </aside>
+  <div id="wrap">
+    <header id="top">
+      <button type="button" class="brand mobile" data-act="logo"><img src="./assets/logo.png" alt="" width="32" height="32"><span>BREAKDOWN <em>TAGIHAN</em></span></button>
+      <form id="cari-global" role="search"><input name="q" type="search" placeholder="Cari nama pelanggan…" aria-label="Cari nama pelanggan"></form>
+      <div class="top-right">
+        <button type="button" class="btn small" id="pasang" data-act="pasang" hidden>Pasang aplikasi</button>
+        <button type="button" class="btn small" data-act="tema">Terang / Gelap</button>
+        <span id="mode"></span>
+      </div>
+      <nav id="top-links" aria-label="Menu admin"></nav>
+    </header>
+    <div id="offline" class="alert y" hidden>Anda sedang offline. Data yang tersimpan di perangkat ini tetap dapat dipakai.</div>
+    <main id="view"><div class="empty">Memuat…</div></main>
+  </div>
+  <nav id="bottom" aria-label="Navigasi bawah"></nav>
+  <dialog id="dlg"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p>BREAKDOWN TAGIHAN memerlukan JavaScript.</p></noscript>
+
+  <script src="./database.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./charts.js"></script>
+  <script src="./app.js"></script>
+  <script src="./public.js"></script>
+  <script src="./cicilan.js"></script>
+  <script src="./tabungan.js"></script>
+  <script src="./transaksi.js"></script>
+  <script src="./admin.js"></script>
+  <script src="./laporan.js"></script>
+  <script src="./export.js"></script>
+  <script src="./mulai.js"></script>
+</body>
+</html>

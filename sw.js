@@ -1,28 +1,4 @@
-/* Service worker: utamakan jaringan (agar pembaruan cepat terpakai), jatuh ke cache saat offline. */
-var CACHE = 'breakdown-tagihan-v1';
-var ASET = ['./', './index.html', './style.css', './responsive.css', './database.js', './auth.js', './charts.js', './app.js', './public.js',
-  './cicilan.js', './tabungan.js', './transaksi.js', './admin.js', './laporan.js', './export.js', './mulai.js', './manifest.json', './favicon.ico',
-  './assets/logo.png', './assets/icons/icon-192.png', './assets/icons/icon-512.png'];
-
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASET); }).then(function () { return self.skipWaiting(); }));
-});
-self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (k) {
-    return Promise.all(k.filter(function (n) { return n.indexOf('breakdown-tagihan-') === 0 && n !== CACHE; }).map(function (n) { return caches.delete(n); }));
-  }).then(function () { return self.clients.claim(); }));
-});
-self.addEventListener('fetch', function (e) {
-  var r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  e.respondWith(fetch(r).then(function (res) {
-    if (res.ok) { var salin = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, salin); }); }
-    return res;
-  }).catch(function () {
-    return caches.match(r).then(function (m) {
-      if (m) return m;
-      if (r.mode === 'navigate') return caches.match('./index.html');
-      return new Response('', { status: 504 });
-    });
-  }));
-});
+const C='breakdown-tagihan-v2',X='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+self.oninstall=e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','baru.css','baru.js','manifest.json',X])).then(()=>skipWaiting()));
+self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('breakdown-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim()));
+self.onfetch=e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request)))};
