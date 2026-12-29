@@ -32,7 +32,10 @@ const backup=()=>unduh(`backup-${iso()}.json`,JSON.stringify(D));
 function demoData(){const R=[],N='Andi,Budi,Citra,Dewi,Eko,Fitri,Gilang,Hani,Indra,Joko,Kartika,Lina,Made,Nina,Oki'.split(','),B=['TV Samsung 32','TV LG 43','Kulkas Sharp','Mesin cuci Polytron','HP Samsung A15','HP Oppo A60','Laptop Asus','Motor Honda Beat','Lemari Olympic'],H=[5e6,6e6,3e6,2.5e6,2.8e6,3.2e6,8e6,19e6,15e5],U=[3000,5000,10000,20000,1e5,25e4,5e5];
 const t0=new Date;t0.setDate(t0.getDate()-91);const tgl=n=>{const d=new Date(t0);d.setDate(d.getDate()+n);return iso(d)};N.forEach((nama,i)=>R.push(['customers',{id:'d'+i,nama:nama+' (contoh)',wa:'',alamat:'',gabung:tgl(i>11?40+i:0),demo:1}]));
 for(let i=0;i<20;i++){const c={id:'dk'+i,pelanggan:'d'+i%15,barang:B[i%9],harga:H[i%9],dp:i%3?0:2e5,modal:0,catatan:'',tanggal:tgl(i>14?48+i%5:i>11?40+i:i),demo:1};R.push(['credits',c]);let s=c.harga-c.dp,d=Math.round((new Date(c.tanggal)-new Date(tgl(0)))/864e5);
-for(let j=0;j<7&&s;j++){d+=1+(i+j*3)%5;if(d>91)break;const n=i%5===0&&j===6?s:Math.min(s,U[(i+j)%7]);s-=n;R.push(['payments',{id:`dp${i}-${j}`,kredit:c.id,tanggal:tgl(d),nominal:n,metode:METODE[(i+j)%5][0],catatan:'',demo:1}])}}return R}
+for(let j=0;j<7&&s;j++){d+=1+(i+j*3)%5;if(d>91)break;const n=i%5===0&&j===6?s:Math.min(s,U[(i+j)%7]);s-=n;R.push(['payments',{id:`dp${i}-${j}`,kredit:c.id,tanggal:tgl(d),nominal:n,metode:METODE[(i+j)%5][0],catatan:'',demo:1}])}}
+// pembayaran contoh terbaru jatuh di hari ini, supaya grafik 7 hari terisi
+const P=R.filter(x=>x[0]==='payments').map(x=>x[1]),geser=Math.round((new Date(iso())-new Date(P.reduce((m,x)=>x.tanggal>m?x.tanggal:m,'')))/864e5);
+P.forEach(x=>{const d=new Date(x.tanggal);d.setUTCDate(d.getUTCDate()+geser);x.tanggal=d.toISOString().slice(0,10)});return R}
 function tanya(judul,teks,ok='Lanjutkan',bahaya){return new Promise(y=>{const d=document.createElement('dialog');d.className='tny'+(bahaya?' bhy':'');
 d.innerHTML=`<i>${bahaya?'!':'?'}</i><h3>${esc(judul)}</h3><p>${esc(teks)}</p><div><button type="button" value="0">Batal</button><button type="button" value="1">${esc(ok)}</button></div>`;
 document.body.append(d);let h=false;d.onclick=e=>{const b=e.target.closest('button');if(b){h=b.value==='1';d.close()}else if(e.target===d)d.close()};d.onclose=()=>{d.remove();y(h)};d.showModal()})}

@@ -1,4 +1,4 @@
-# Update ke v13 di GitHub Pages
+# Update ke v14 di GitHub Pages
 1. Di aplikasi lama: Pengaturan > Penyimpanan > Unduh backup.
 2. Ekstrak ZIP, unggah SEMUA isi ke repo (Add file > Upload files), Commit.
 3. Hapus file lama di repo (upload tidak menghapusnya): buka file, tekan menu ..., Delete file, Commit.
@@ -22,4 +22,4 @@ Instal: tombol Instal Aplikasi. iPhone: Safari > Share > Add to Home Screen.
 
 # Preview WhatsApp
 Gambar: preview.jpg. Jika link pernah dikirim sebelumnya, WhatsApp bisa masih menyimpan preview lama;
-kirim sekali dengan akhiran ?v=13 pada link.
+kirim sekali dengan akhiran ?v=14 pada link.

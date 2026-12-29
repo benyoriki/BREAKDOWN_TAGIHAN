@@ -1,5 +1,5 @@
-// Breakdown Tagihan v13: buka dari cache (cepat, bisa offline), perbarui saat ada internet
-const C='breakdown-tagihan-v13';
+// Breakdown Tagihan v14: buka dari cache (cepat, bisa offline), perbarui saat ada internet
+const C='breakdown-tagihan-v14';
 const ASET=['index.html','tampilan.css','baru.js','premium.js','pwa.js','exceljs.min.js','manifest.json','favicon.ico','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
 const url=u=>new URL(u,self.registration.scope).href;
 const ambil=u=>fetch(url(u),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r});
